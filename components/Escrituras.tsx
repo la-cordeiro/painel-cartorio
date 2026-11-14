@@ -43,7 +43,7 @@ export default function Escrituras() {
   const [carregando, setCarregando] = useState(true)
   const [filtro, setFiltro] = useState<StatusEsc | 'todos'>('todos')
   const [modal, setModal] = useState(false)
-  const [form, setForm] = useState({ tipo: 'compra_venda' as TipoEsc, partes: '', descricao: '', valor: '', data_entrada: new Date().toISOString().split('T')[0], data_prevista: '' })
+  const [form, setForm] = useState({ tipo: 'compra_venda' as TipoEsc, partes: '', descricao: '', valor: '', data_entrada: '', data_prevista: '' })
   const [salvando, setSalvando] = useState(false)
 
   async function carregar() {
@@ -52,7 +52,10 @@ export default function Escrituras() {
     setCarregando(false)
   }
 
-  useEffect(() => { carregar() }, [])
+  useEffect(() => {
+    setForm(f => ({ ...f, data_entrada: new Date().toISOString().split('T')[0] }))
+    carregar()
+  }, [])
 
   async function salvar() {
     if (!form.partes.trim()) return

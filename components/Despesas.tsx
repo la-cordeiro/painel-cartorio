@@ -19,15 +19,10 @@ interface Despesa {
 
 const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro']
 
-function mesAtual() {
-  const d = new Date()
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
-}
-
 export default function Despesas() {
   const [itens, setItens] = useState<Despesa[]>([])
   const [carregando, setCarregando] = useState(true)
-  const [mes, setMes] = useState(mesAtual())
+  const [mes, setMes] = useState('')
   const [modal, setModal] = useState(false)
   const [form, setForm] = useState({ descricao: '', tipo: 'despesa' as Tipo, valor: '', vencimento: '', status: 'pendente' as StatusObrig })
   const [salvando, setSalvando] = useState(false)
@@ -42,7 +37,15 @@ export default function Despesas() {
     setCarregando(false)
   }
 
-  useEffect(() => { setCarregando(true); carregar() }, [mes])
+  useEffect(() => {
+    if (!mes) {
+      const d = new Date()
+      setMes(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`)
+      return
+    }
+    setCarregando(true)
+    carregar()
+  }, [mes])
 
   async function salvar() {
     if (!form.descricao.trim()) return
