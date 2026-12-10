@@ -42,3 +42,8 @@ alter table escrituras enable row level security;
 create policy "acesso publico pendencias" on pendencias for all using (true) with check (true);
 create policy "acesso publico despesas" on despesas for all using (true) with check (true);
 create policy "acesso publico escrituras" on escrituras for all using (true) with check (true);
+
+-- Acompanhamento das escrituras (10/12/2026)
+alter table escrituras add column if not exists proximo_passo text;
+alter table escrituras add column if not exists link_conversa text;
+alter table escrituras add column if not exists atualizado_em date default current_date;
