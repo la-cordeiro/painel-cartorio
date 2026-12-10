@@ -34,14 +34,18 @@ create table if not exists escrituras (
   created_at timestamptz default now()
 );
 
--- Habilitar RLS (Row Level Security) — acesso público por enquanto
+-- Acesso só para quem entrou com login (cadastro público desativado no Supabase Auth)
 alter table pendencias enable row level security;
 alter table despesas enable row level security;
 alter table escrituras enable row level security;
 
-create policy "acesso publico pendencias" on pendencias for all using (true) with check (true);
-create policy "acesso publico despesas" on despesas for all using (true) with check (true);
-create policy "acesso publico escrituras" on escrituras for all using (true) with check (true);
+drop policy if exists "acesso publico pendencias" on pendencias;
+drop policy if exists "acesso publico despesas" on despesas;
+drop policy if exists "acesso publico escrituras" on escrituras;
+
+create policy "equipe pendencias" on pendencias for all to authenticated using (true) with check (true);
+create policy "equipe despesas" on despesas for all to authenticated using (true) with check (true);
+create policy "equipe escrituras" on escrituras for all to authenticated using (true) with check (true);
 
 -- Acompanhamento das escrituras (10/12/2026)
 alter table escrituras add column if not exists proximo_passo text;

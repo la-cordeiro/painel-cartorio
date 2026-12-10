@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import './globals.css'
-import Nav from '@/components/Nav'
+import Acesso from '@/components/Acesso'
 
 const corpo = localFont({ src: './fontes/public-sans-latin-wght-normal.woff2', weight: '100 900', variable: '--font-corpo' })
 const titulo = localFont({
@@ -15,14 +15,14 @@ const titulo = localFont({
 export const metadata: Metadata = {
   title: 'Painel — 1º Ofício de Chaval',
   description: 'Painel de gestão do cartório',
+  robots: { index: false, follow: false },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${corpo.variable} ${titulo.variable} h-full`}>
       <body className="min-h-full font-sans antialiased">
-        <Nav />
-        <main className="max-w-6xl mx-auto px-4 py-8">{children}</main>
+        <Acesso>{children}</Acesso>
       </body>
     </html>
   )

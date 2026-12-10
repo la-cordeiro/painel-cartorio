@@ -9,13 +9,13 @@ const abas = [
   { href: '/despesas',   label: 'Despesas' },
 ]
 
-export default function Nav() {
+export default function Nav({ email, sair }: { email?: string; sair?: () => void }) {
   const path = usePathname()
   return (
     <header className="bg-marinho text-white border-b-4 border-dourado">
       <div className="max-w-6xl mx-auto px-4 pt-4 flex items-end justify-between gap-x-8 gap-y-2 flex-wrap">
         <p className="font-titulo text-xl font-medium pb-3">Cartório do 1º Ofício de Chaval</p>
-        <nav className="flex gap-6">
+        {sair && <nav className="flex flex-wrap gap-x-6">
           {abas.map(a => (
             <Link
               key={a.href}
@@ -28,7 +28,8 @@ export default function Nav() {
               {a.label}
             </Link>
           ))}
-        </nav>
+          <button onClick={sair} title={email} className="pb-3 text-sm font-semibold text-white/75 hover:text-white cursor-pointer">Sair</button>
+        </nav>}
       </div>
     </header>
   )
